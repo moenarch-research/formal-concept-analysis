@@ -159,13 +159,17 @@ def IsPseudoClosed (P : Finset β) : Prop :=
 termination_by P.card
 decreasing_by exact Finset.card_lt_card ‹_›
 
+/-- `P` is pseudo-closed iff it is not closed and contains the closure of each pseudo-closed proper
+subset. -/
 theorem isPseudoClosed_iff :
     IsPseudoClosed c P ↔ ¬ c.IsClosed P ∧ ∀ Q ⊂ P, IsPseudoClosed c Q → c Q ⊆ P := by
   rw [IsPseudoClosed]
 
+/-- A pseudo-closed set is not closed. -/
 theorem IsPseudoClosed.not_isClosed (h : IsPseudoClosed c P) : ¬ c.IsClosed P :=
   (isPseudoClosed_iff.mp h).1
 
+/-- A pseudo-closed set contains the closure of each pseudo-closed proper subset. -/
 theorem IsPseudoClosed.closure_subset (hP : IsPseudoClosed c P) (hQ : IsPseudoClosed c Q)
     (h : Q ⊂ P) : c Q ⊆ P :=
   (isPseudoClosed_iff.mp hP).2 Q h hQ
@@ -251,6 +255,7 @@ theorem IsPseudoClosed.eq_of_breaks [DecidableEq β] (hP : IsPseudoClosed c P)
   have h := (hP.isClosed_inter hQ h₁ h₂).closure_le_iff.mpr (Finset.subset_inter hP₁ hQ₁)
   exact absurd (hi.trans (h.trans Finset.inter_subset_left)) hP₂
 
+/-- The base has as many members as there are pseudo-closed sets. -/
 theorem encard_stemBase : (stemBase c).encard = {P | IsPseudoClosed c P}.encard :=
   Function.Injective.encard_image (fun _ _ h => congrArg Implication.premise h) _
 
@@ -323,6 +328,7 @@ variable (c) in
 def pseudoClosedSets : Finset (Finset β) :=
   pseudoClosedBelow c (Fintype.card β + 1)
 
+/-- The computed set contains exactly the pseudo-closed sets. -/
 @[simp]
 theorem mem_pseudoClosedSets : P ∈ pseudoClosedSets c ↔ IsPseudoClosed c P := by
   rw [pseudoClosedSets, mem_pseudoClosedBelow]
