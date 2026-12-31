@@ -213,6 +213,7 @@ theorem models_derivable (L : Set (Implication β)) (A : Finset β) :
   have h : Derives L ⟨A, i.premise⟩ := .of_forall_singleton fun c hc => hA hc
   exact (h.trans (.ax hi)).mono_right (Finset.singleton_subset_iff.mpr hb)
 
+/-- Everything in `A` can be derived from `A`. -/
 theorem subset_derivable (L : Set (Implication β)) (A : Finset β) : ↑A ⊆ derivable L A :=
   fun _ hb => .refl (Finset.singleton_subset_iff.mpr hb)
 
@@ -353,6 +354,7 @@ theorem models_closeUnder (L : List (Implication β)) (A : Finset β) :
     rw [← he, Finset.mem_filter] at this
     exact h₁ this.2
 
+/-- The algorithm only adds attributes. -/
 theorem subset_closeUnder (L : List (Implication β)) (A : Finset β) : A ⊆ closeUnder L A := by
   unfold closeUnder
   generalize L.length = n

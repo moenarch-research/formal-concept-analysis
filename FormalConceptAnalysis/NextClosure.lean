@@ -50,8 +50,10 @@ def LecticAt (i : β) (A B : Finset β) : Prop :=
 def LecticLT (A B : Finset β) : Prop :=
   ∃ i, LecticAt i A B
 
+/-- The lectic order is irreflexive. -/
 theorem lecticLT_irrefl (A : Finset β) : ¬ LecticLT A A := fun ⟨_, h₁, h₂, _⟩ => h₁ h₂
 
+/-- The lectic order is transitive. -/
 theorem LecticLT.trans (h₁ : LecticLT A B) (h₂ : LecticLT B C) : LecticLT A C := by
   obtain ⟨i, hi, hi', hi''⟩ := h₁
   obtain ⟨k, hk, hk', hk''⟩ := h₂
@@ -84,6 +86,7 @@ theorem lecticLT_trichotomy (A B : Finset β) : LecticLT A B ∨ A = B ∨ Lecti
   · exact .inr (.inr ⟨i, h₂, h₁, fun j hj => (hmin j hj).symm⟩)
   · exact .inl ⟨i, h₂, h₁, hmin⟩
 
+/-- The lectic order is asymmetric. -/
 theorem LecticLT.asymm (h : LecticLT A B) : ¬ LecticLT B A := fun h' =>
   lecticLT_irrefl A (h.trans h')
 
@@ -305,6 +308,7 @@ theorem mem_closedSets : A ∈ closedSets c ↔ c.IsClosed A := by
 theorem pairwise_closedSets : (closedSets c).Pairwise LecticLT :=
   pairwise_closedSetsFrom _ _
 
+/-- The algorithm lists no set twice. -/
 theorem nodup_closedSets : (closedSets c).Nodup :=
   pairwise_closedSets.imp (S := (· ≠ ·)) fun h he => lecticLT_irrefl _ (he ▸ h)
 
@@ -318,6 +322,7 @@ variable (r : α → β → Prop) [Fintype α] [DecidableRel r]
 def intents : List (Finset β) :=
   closedSets (attributeClosure r)
 
+/-- The algorithm lists exactly the intents of the context. -/
 @[simp]
 theorem mem_intents {r : α → β → Prop} [DecidableRel r] :
     A ∈ intents r ↔ IsIntent r (A : Set β) := by

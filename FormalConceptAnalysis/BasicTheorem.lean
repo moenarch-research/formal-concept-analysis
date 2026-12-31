@@ -83,9 +83,11 @@ theorem biInf_ofAttribute (c : Concept α β r) : ⨅ b ∈ c.intent, ofAttribut
     iInf₂_le (f := fun b (_ : b ∈ c.intent) => ofAttribute r b) b hb
   simpa using h
 
+/-- The concepts of the objects are supremum-dense. -/
 theorem supDense_ofObject (r : α → β → Prop) : SupDense (range (ofObject r)) := fun c =>
   ⟨ofObject r '' c.extent, image_subset_range _ _, by rw [sSup_image, biSup_ofObject]⟩
 
+/-- The concepts of the attributes are infimum-dense. -/
 theorem infDense_ofAttribute (r : α → β → Prop) : InfDense (range (ofAttribute r)) := fun c =>
   ⟨ofAttribute r '' c.intent, image_subset_range _ _, by rw [sInf_image, biInf_ofAttribute]⟩
 
@@ -118,10 +120,12 @@ noncomputable def conceptIso (hγ : SupDense (range γ)) (hμ : InfDense (range 
         exact (h a' b).mp (rel_extent_intent ha' hb)
       · exact le_iSup₂ (f := fun a (_ : a ∈ c.extent) => γ a) a ha
 
+/-- The objects of the concept of `x` are those below `x`. -/
 theorem extent_conceptIso (hγ : SupDense (range γ)) (hμ : InfDense (range μ))
     (h : ∀ a b, r a b ↔ γ a ≤ μ b) (x : L) : (conceptIso hγ hμ h x).extent = {a | γ a ≤ x} :=
   rfl
 
+/-- The attributes of the concept of `x` are those above `x`. -/
 theorem intent_conceptIso (hγ : SupDense (range γ)) (hμ : InfDense (range μ))
     (h : ∀ a b, r a b ↔ γ a ≤ μ b) (x : L) : (conceptIso hγ hμ h x).intent = {b | x ≤ μ b} :=
   rfl

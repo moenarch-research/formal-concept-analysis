@@ -190,4 +190,81 @@ example : let t : Unit → Unit → Fin 3 := fun _ _ => 0
 /-- A table with one row satisfies every functional dependency. -/
 example (t : Unit → ℕ → ℕ) (i : Implication ℕ) : Satisfies t i := fun _ _ _ _ _ => rfl
 
+/-- Two rows of a table and what they agree on: the first and the last column. -/
+example : let t : Fin 2 → Fin 3 → ℕ := ![![1, 2, 3], ![1, 5, 3]]
+    (∀ m, agreement t (0, 1) m ↔ m ≠ 1) ∧ ∀ m, agreement t (0, 0) m := by
+  simp only [agreement]
+  decide
+
+/-! ### The context of the models -/
+
+/-- The implication `0 → 1` has the models `∅`, `{1}` and `{0, 1}`. They are the intents of the
+context of its models, and `{0}` is not one. -/
+example : let r := modelContext {(⟨{0}, {1}⟩ : Implication (Fin 2))}
+    IsIntent r ∅ ∧ IsIntent r {1} ∧ IsIntent r {0, 1} ∧ ¬ IsIntent r {0} := by
+  intro r
+  simp only [r, isIntent_modelContext]
+  simp [Models, Respects]
+
+/-- In this context `0 → 1` holds, and `1 → 0` does not: the model `{1}` is an object with the
+attribute 1 and without the attribute 0. -/
+example : let r := modelContext {(⟨{0}, {1}⟩ : Implication (Fin 2))}
+    Holds r ⟨{0}, {1}⟩ ∧ ¬ Holds r ⟨{1}, {0}⟩ := by
+  refine ⟨fun T => T.2 _ rfl, fun h => ?_⟩
+  simpa [Respects, modelContext] using h ⟨{1}, by simp [Models, Respects]⟩
+
+/-- With `0 → 1` and `1 → 2` everything can be derived from 0, and 1 and 2 can be derived
+from 1. -/
+example : let L : Set (Implication (Fin 3)) := {j | j ∈ [⟨{0}, {1}⟩, ⟨{1}, {2}⟩]}
+    derivable L {0} = univ ∧ derivable L {1} = {1, 2} ∧ derivable L ∅ = ∅ := by
+  intro L
+  have h (A : Finset (Fin 3)) : derivable L A = closeUnder [⟨{0}, {1}⟩, ⟨{1}, {2}⟩] A := by
+    ext b
+    change Derives L ⟨A, {b}⟩ ↔ _
+    simpa using derives_iff_subset_closeUnder (i := ⟨A, {b}⟩)
+  simp only [h]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [show closeUnder [⟨{0}, {1}⟩, ⟨{1}, {2}⟩] {0} = (Finset.univ : Finset (Fin 3)) by decide]
+    simp
+  · rw [show closeUnder [⟨{0}, {1}⟩, ⟨{1}, {2}⟩] {1} = ({1, 2} : Finset (Fin 3)) by decide]
+    simp
+  · rw [show closeUnder [⟨{0}, {1}⟩, ⟨{1}, {2}⟩] ∅ = (∅ : Finset (Fin 3)) by decide]
+    simp
+
+/-! ### The isomorphism of the basic theorem -/
+
+section
+
+variable {α : Type}
+
+theorem singles_dense : SupDense (range fun a : α => ({a} : Set α)) := fun x =>
+  ⟨(fun a => {a}) '' x, image_subset_range _ _, by simp [sSup_image]⟩
+
+theorem others_dense : InfDense (range fun b : α => ({b}ᶜ : Set α)) := fun x =>
+  ⟨(fun b => {b}ᶜ) '' xᶜ, image_subset_range _ _, by
+    ext b
+    simp only [sInf_image, iInf_eq_iInter, mem_iInter, mem_compl_iff, mem_singleton_iff]
+    exact ⟨fun h => by_contra fun hb => h b hb rfl, fun h c hc hbc => hc (hbc ▸ h)⟩⟩
+
+theorem ne_iff (a b : α) : a ≠ b ↔ ({a} : Set α) ≤ {b}ᶜ := by
+  simpa using not_congr eq_comm
+
+/-- For the context `≠` the concept of a set consists of its members as objects and its non-members
+as attributes. -/
+example (x : Set α) : (conceptOf singles_dense others_dense ne_iff x).extent = x ∧
+    (conceptOf singles_dense others_dense ne_iff x).intent = xᶜ := by
+  constructor <;> ext a <;> simp [conceptOf, subset_compl_singleton_iff]
+
+/-- The isomorphism leads from a set with one member to the concept of this object, and back. -/
+example (a : α) : let e := conceptIso singles_dense others_dense (ne_iff (α := α))
+    e {a} = Concept.ofObject (· ≠ ·) a ∧ e.symm (Concept.ofObject (· ≠ ·) a) = {a} := by
+  intro e
+  have h : e {a} = Concept.ofObject (· ≠ ·) a := by
+    refine Concept.ext' ?_
+    ext b
+    simpa [e, intent_conceptIso] using not_congr eq_comm
+  exact ⟨h, by rw [← h, e.symm_apply_apply]⟩
+
+end
+
 end FormalConceptAnalysisTest

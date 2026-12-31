@@ -80,4 +80,27 @@ with 0, 1, 2 and 3 pseudo-closed sets. -/
 #guard (List.range 5).map (fun k => systems.countP fun F =>
   (pseudoClosedSets (cl F)).card = k) = [1, 19, 33, 8, 0]
 
+/-! ### Functional dependencies
+
+A table satisfies `A → B` iff the columns `A` contain as many different rows as the columns
+`A ∪ B`. -/
+
+/-- The number of different rows, if one looks at the columns in `A` only. -/
+def rowsOn {k n : ℕ} (t : Fin k → Fin n → Fin 2) (A : Finset (Fin n)) : ℕ :=
+  (Finset.univ.image fun g => (A.filter fun m => t g m = 0)).card
+
+instance {k n : ℕ} (t : Fin k → Fin n → Fin 2) : DecidableRel (agreement (W := fun _ => Fin 2) t) :=
+  fun p m => inferInstanceAs (Decidable (t p.1 m = t p.2 m))
+
+/-- A dependency is an implication of the context of pairs of rows, and it can be read off the
+numbers of different rows. All tables with two rows and two columns. -/
+example : ∀ t : Fin 2 → Fin 2 → Fin 2, ∀ A B : Finset (Fin 2),
+    (Holds (agreement (W := fun _ => Fin 2) t) ⟨A, B⟩ ↔ rowsOn t A = rowsOn t (A ∪ B)) ∧
+      (Satisfies (W := fun _ => Fin 2) t ⟨A, B⟩ ↔ rowsOn t A = rowsOn t (A ∪ B)) := by
+  decide +kernel
+
+-- All 512 tables with three rows and three columns.
+#guard ∀ t : Fin 3 → Fin 3 → Fin 2, ∀ A B : Finset (Fin 3),
+  (Holds (agreement (W := fun _ => Fin 2) t) ⟨A, B⟩ ↔ rowsOn t A = rowsOn t (A ∪ B))
+
 end FormalConceptAnalysisTest
