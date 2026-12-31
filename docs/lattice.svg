@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 402" width="500" height="402" role="img" aria-label="The eight concepts of the table, ordered from general to special">
+<line x1="250" y1="30" x2="90" y2="115" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="250" y1="30" x2="250" y2="115" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="250" y1="30" x2="410" y2="115" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="90" y1="115" x2="150" y2="200" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="250" y1="115" x2="150" y2="200" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="250" y1="115" x2="350" y2="200" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="410" y1="115" x2="350" y2="200" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="150" y1="200" x2="150" y2="285" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="150" y1="285" x2="250" y2="370" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="350" y1="200" x2="250" y2="370" style="stroke:var(--line);stroke-width:1.5"/>
+<rect x="176" y="8" width="148" height="44" rx="8" style="fill:var(--panel);stroke:var(--line);stroke-width:1.5"/>
+<text x="250" y="27" style="text-anchor:middle;fill:var(--ink);font-size:12px;font-weight:600">(no property)</text>
+<text x="250" y="43" style="text-anchor:middle;fill:var(--soft);font-size:11.5px">all five vehicles</text>
+<rect x="16" y="93" width="148" height="44" rx="8" style="fill:var(--panel);stroke:var(--line);stroke-width:1.5"/>
+<text x="90" y="112" style="text-anchor:middle;fill:var(--ink);font-size:12px;font-weight:600">wheels</text>
+<text x="90" y="128" style="text-anchor:middle;fill:var(--soft);font-size:11.5px">bicycle, car, aeroplane</text>
+<rect x="176" y="93" width="148" height="44" rx="8" style="fill:var(--panel);stroke:var(--line);stroke-width:1.5"/>
+<text x="250" y="112" style="text-anchor:middle;fill:var(--ink);font-size:12px;font-weight:600">engine</text>
+<text x="250" y="128" style="text-anchor:middle;fill:var(--soft);font-size:11.5px">car, aeroplane, ferry</text>
+<rect x="336" y="93" width="148" height="44" rx="8" style="fill:var(--panel);stroke:var(--line);stroke-width:1.5"/>
+<text x="410" y="112" style="text-anchor:middle;fill:var(--ink);font-size:12px;font-weight:600">floats</text>
+<text x="410" y="128" style="text-anchor:middle;fill:var(--soft);font-size:11.5px">rowing boat, ferry</text>
+<rect x="76" y="178" width="148" height="44" rx="8" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/>
+<text x="150" y="197" style="text-anchor:middle;fill:var(--ink);font-size:12px;font-weight:600">wheels, engine</text>
+<text x="150" y="213" style="text-anchor:middle;fill:var(--soft);font-size:11.5px">car, aeroplane</text>
+<rect x="276" y="178" width="148" height="44" rx="8" style="fill:var(--panel);stroke:var(--line);stroke-width:1.5"/>
+<text x="350" y="197" style="text-anchor:middle;fill:var(--ink);font-size:12px;font-weight:600">engine, floats</text>
+<text x="350" y="213" style="text-anchor:middle;fill:var(--soft);font-size:11.5px">ferry</text>
+<rect x="76" y="263" width="148" height="44" rx="8" style="fill:var(--panel);stroke:var(--line);stroke-width:1.5"/>
+<text x="150" y="282" style="text-anchor:middle;fill:var(--ink);font-size:12px;font-weight:600">wheels, engine, flies</text>
+<text x="150" y="298" style="text-anchor:middle;fill:var(--soft);font-size:11.5px">aeroplane</text>
+<rect x="176" y="348" width="148" height="44" rx="8" style="fill:var(--panel);stroke:var(--line);stroke-width:1.5"/>
+<text x="250" y="367" style="text-anchor:middle;fill:var(--ink);font-size:12px;font-weight:600">all four properties</text>
+<text x="250" y="383" style="text-anchor:middle;fill:var(--soft);font-size:11.5px">no vehicle</text>
+</svg>

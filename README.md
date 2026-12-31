@@ -4,6 +4,8 @@
 
 Attribute implications, the Duquenne–Guigues base, next closure and scaling for formal contexts, in Lean 4 on top of Mathlib’s `Order.Concept`.
 
+**[Tour with examples](https://moenarch-research.github.io/formal-concept-analysis/)** · [all definitions and theorems](https://moenarch-research.github.io/formal-concept-analysis/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -52,6 +54,13 @@ Mathlib has the concept lattice as a complete lattice, with formulas for suprema
 The base is computed by going through all sets of attributes by size. Ganter’s algorithm, which finds the pseudo-intents with next closure, is not formalised. Nothing is proved about running times. The computations are meant for small examples.
 
 Many-valued contexts have a value for each object and attribute. Missing values are not covered. Attribute exploration, association rules, and fuzzy contexts are not covered either.
+
+## Related work
+
+* [tomhanika/leanFCA](https://github.com/tomhanika/leanFCA) is a larger library on the same subject, also on top of Mathlib’s `Order.Concept`. It has the basic theorem, Armstrong’s rules, the canonical base with its minimality, NextClosure, and many-valued contexts with functional dependencies. It computes the base with the lectic order, which is not done here. It goes on to reduced contexts, bonds, scale measures and association rules.
+* [Lv-00-ANI/Fate-world-prediction](https://github.com/Lv-00-ANI/Fate-world-prediction) proves inside another project that the Duquenne–Guigues base is complete and has no redundant member.
+
+The two libraries were written independently. Here the base is treated for any closure operator on finite sets, of which the closure of a context is one case.
 
 ## Checks
 
